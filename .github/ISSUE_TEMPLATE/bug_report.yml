@@ -1,0 +1,28 @@
+name: Skill or documentation problem
+description: Report an incorrect, incomplete, or unsafe instruction
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not share credentials, serial numbers, exact disk identifiers or unredacted logs. Do not modify a system solely to reproduce an issue.
+  - type: input
+    id: revision
+    attributes:
+      label: Skill revision and agent
+      description: Commit or version, plus agent name/version if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Identify the affected file/step, expected behavior and actual observation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Include relevant source links, profile choices or existing logs. Mark unknowns.
+    validations:
+      required: false

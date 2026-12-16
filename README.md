@@ -39,7 +39,7 @@ git clone https://github.com/deactivated0/linux-from-ai.git
 cd linux-from-ai
 ```
 
-Alternatively, open [SKILL.md](SKILL.md) and provide its full contents to an AI agent that supports skill files or custom instructions.
+Alternatively, install the complete skill using the [agent setup guide](docs/agent-setup.md) for **Codex, Claude Code, OpenCode or another agent**. Keep the linked modules and schemas together; copying only SKILL.md is not sufficient.
 
 ### 2. Start a conversation
 
@@ -114,16 +114,31 @@ The agent must never assume a cloud runner or VM is your physical PC. If the tar
 
 ## What can I build?
 
-These are example requests, not prebuilt distributions or fixed profiles.
+Start with one of the editable [starter profiles](profiles/), or describe your own system. These are draft choices, not prebuilt distributions, verified compatibility or installation permission.
 
 | Profile | Example request |
 | :--- | :--- |
-| **Minimal Linux** | Build a persistent x86_64 system using a small custom kernel, Dinit, BusyBox, Btrfs and a CLI, with tracked native binaries instead of a package manager. |
-| **Gaming Linux** | Use a verified performance-oriented kernel, appropriate GPU drivers, Vulkan, a Wayland interface and the required gaming runtime. Keep Secure Boot intact. |
-| **Custom desktop** | Design a Wayland environment with my preferred compositor, shell, terminal, GUI toolkit and applications. |
+| [**Minimal Linux**](profiles/minimal.json) | Build a persistent x86_64 system using a small custom kernel, Dinit, BusyBox, Btrfs and a CLI, with tracked native binaries instead of a package manager. |
+| [**Gaming Linux**](profiles/gaming.json) | Use a verified performance-oriented kernel, appropriate GPU drivers, Vulkan, a Wayland interface and the required gaming runtime. Keep Secure Boot intact. |
+| [**Custom desktop**](profiles/desktop.json) | Design a Wayland environment with my preferred compositor, shell, terminal, GUI toolkit and applications. |
 | **Developer workstation** | Choose a stable kernel, a compatible libc/toolchain, a development environment and an update strategy. |
-| **Headless server** | Configure a workload-specific kernel, minimal services, secure networking and an auditable update/recovery process. |
+| [**Headless server**](profiles/server.json) | Configure a workload-specific kernel, minimal services, secure networking and an auditable update/recovery process. |
+| [**Embedded appliance**](profiles/embedded.json) | Begin with board-specific kernel and boot requirements, small userspace and only the required devices. |
 | **Kernel-only build** | Build a kernel for my existing Linux system with my chosen configuration, hardware support and verified sources. |
+
+## The skill, organized by responsibility
+
+| Capability | Modules |
+| :--- | :--- |
+| Hardware intelligence | [Hardware discovery](skills/hardware.md), [driver resolution](skills/drivers.md), [firmware](skills/firmware.md) |
+| Build your stack | [Kernel](skills/kernel.md), [userspace](skills/userspace.md), [desktop](skills/desktop.md) |
+| Make compatible choices | [Compatibility rules](skills/compatibility.md), [optimization](skills/optimization.md) |
+| Reproduce and resume | [Reproducibility](skills/reproducibility.md), [checkpoints](skills/checkpoints.md) |
+| Install and maintain | [Installation](skills/installation.md), [maintenance](skills/maintenance.md), [recovery](skills/recovery.md) |
+
+An agent starts with [SKILL.md](SKILL.md) and reads relevant modules as it works. It records the build profile, hardware report, immutable source lock and resumable checkpoint using [four versioned JSON schemas](schemas/). [Draft example artifacts](examples/) demonstrate their structure without invented versions, hardware or hashes.
+
+The [workflow guide](docs/workflow.md) explains the phases, static integrity gates and handoff. This is a structured agent workflow, not an automatically executing driver detector or installation engine.
 
 ## What makes LFA different?
 
@@ -236,16 +251,18 @@ The logo is optional and changes only the artwork, not your operating system ide
 
 ```text
 linux-from-ai/
-├── README.md                    Project overview and quick start
-├── SKILL.md                     Complete interactive build skill
-├── LICENSE                      MIT license
-└── assets/
-    ├── mascot.png               AI-enhanced Tux artwork
-    ├── social-preview.jpg        Social and README banner
-    └── fastfetch/
-        ├── logo.txt             Plain shaded ASCII logo
-        ├── logo-color.txt       Fastfetch color-tagged ASCII logo
-        └── preview.png          Colored ASCII artwork preview
+├── SKILL.md              Main workflow and agent entry point
+├── skills/               13 focused reference modules
+├── profiles/             Five editable starter profiles
+├── schemas/              Four JSON Schema contracts
+├── examples/             Draft hardware, lock and checkpoint files
+├── docs/                 Agent setup and workflow
+├── assets/               Tux mascot, banner, Fastfetch ASCII
+├── .github/              Issue forms and pull request template
+├── CONTRIBUTING.md       Contribution and static validation guide
+├── ROADMAP.md            Available features and future opportunities
+├── README.md
+└── LICENSE
 ```
 
 ## Frequently asked questions
@@ -264,7 +281,7 @@ linux-from-ai/
 
 ## Contributing
 
-Have a better configuration interview, hardware-detection approach, reproducible build strategy or clearer documentation? Open an [issue](https://github.com/deactivated0/linux-from-ai/issues) or submit a [pull request](https://github.com/deactivated0/linux-from-ai/pulls). Explain the problem, the proposed change, known limitations and any evidence that supports it.
+Have a better configuration interview, hardware-detection approach, reproducible build strategy or clearer documentation? Open an [issue](https://github.com/deactivated0/linux-from-ai/issues) or submit a [pull request](https://github.com/deactivated0/linux-from-ai/pulls). Read the [contribution guide](CONTRIBUTING.md), use the relevant issue template, and check the [roadmap](ROADMAP.md). Explain the problem, the proposed change, known limitations and any evidence that supports it.
 
 ## License and credits
 

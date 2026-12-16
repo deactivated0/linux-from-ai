@@ -1,0 +1,25 @@
+name: Feature or workflow improvement
+description: Propose a new prompt capability, profile, or documentation change
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should LFA improve?
+      description: Describe the user problem, desired behavior and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and trade-offs
+      description: Affected modules, optional components, compatibility and any risks.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link relevant upstream documentation or examples.
+    validations:
+      required: false

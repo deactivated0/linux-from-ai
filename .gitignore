@@ -1,0 +1,4 @@
+# Local agent/build state; use a separate private workspace whenever possible.
+.lfa/
+__pycache__/
+*.pyc

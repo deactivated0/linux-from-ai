@@ -1,0 +1,38 @@
+name: Hardware and compatibility report
+description: Share target-specific evidence or report an unresolved driver requirement
+title: "[Hardware]: "
+body:
+  - type: markdown
+    attributes:
+      value: Share only sanitized evidence. Never include serial numbers, MAC addresses, disk identifiers, keys or personal paths. No pre-installation system testing is required.
+  - type: input
+    id: platform
+    attributes:
+      label: Architecture, general platform and kernel
+      description: Include the exact kernel revision if known.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Device evidence and required support
+      description: Sanitized PCI/USB IDs, driver, Kconfig, firmware and dependency details.
+    validations:
+      required: true
+  - type: dropdown
+    id: observed
+    attributes:
+      label: Evidence status
+      options:
+        - Observed on the installed physical system
+        - Observed on the existing target OS
+        - Inferred from upstream documentation or source
+        - Unknown or unresolved
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and unresolved items
+    validations:
+      required: false
