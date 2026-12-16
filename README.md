@@ -161,7 +161,7 @@ A compatible agent may help maintain the system, but LFA does not require an AI 
 ## Fastfetch mascot
 
 <p align="center">
-  <img src="assets/mascot.png" alt="AI-enhanced Tux mascot with cyan circuits and visor" width="220">
+  <img src="assets/mascot.png" alt="Flat illustrated Tux mascot with a teal AI eyepiece and chip emblem" width="220">
 </p>
 
 Meet LFA's AI-enhanced Tux mascot. The matching ASCII logo works as a custom Fastfetch logo independently of the installed distribution.
