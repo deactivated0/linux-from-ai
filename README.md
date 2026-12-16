@@ -13,7 +13,7 @@
   <img alt="No fixed distribution" src="https://img.shields.io/badge/Linux-Fully%20Customizable-111827?style=flat-square">
 </p>
 
-<p align="center"><a href="#quick-start">Get started</a> · <a href="#what-can-i-build">What can I build?</a> · <a href="SKILL.md">Read the skill</a> · <a href="#fastfetch-mascot">Fastfetch mascot</a></p>
+<p align="center"><a href="#quick-start">Get started</a> · <a href="#what-can-i-build">What can I build?</a> · <a href="SKILL.md">Read the skill</a> · <a href="https://github.com/deactivated0/linux-core-zero">Boot with Linux Core Zero</a> · <a href="#fastfetch-mascot">Fastfetch mascot</a></p>
 
 ## What if your Linux distribution were built around you?
 
@@ -27,6 +27,22 @@ LFA is an open, hardware-aware agent skill that guides an AI coding agent throug
 - **Keep ownership:** ask the agent to explain its choices and approve consequential changes.
 
 > This is an AI agent skill, not a downloadable distribution or a guaranteed working automated installer. Its capabilities depend on the agent, target hardware, toolchain and available sources.
+
+## Start from bare metal with Linux Core Zero
+
+[**Linux Core Zero (LCZ)**](https://github.com/deactivated0/linux-core-zero) is the companion project and an optional way to get started without an existing Linux installation. It provides a minimal bootable x86_64 UEFI environment with a TTY, networking, on-demand AI coding agents and the bundled LFA skill.
+
+| Project | Role |
+| :--- | :--- |
+| [Linux Core Zero](https://github.com/deactivated0/linux-core-zero) | Boot a minimal live environment and launch the AI agent of your choice. |
+| [Linux From AI](https://github.com/deactivated0/linux-from-ai) | Guide the agent through hardware discovery, system design, building and approved installation of your own Linux system. |
+
+1. Download the full or netboot ISO from [Linux Core Zero releases](https://github.com/deactivated0/linux-core-zero/releases) and boot it on supported hardware.
+2. Connect to the network, then run `ai` to select and install your preferred agent.
+3. Launch the agent and request **Execute LFA**. LCZ provides the bundled skill and can resolve the latest official LFA snapshot with `lfa --resolve`.
+4. Choose the system you want and review the agent's build and installation plan.
+
+LCZ runs in RAM and does not automatically install or modify disks. It is experimental; boot and agent compatibility are not guaranteed. LFA can also be used independently in an existing Linux build environment.
 
 ## Quick start
 
