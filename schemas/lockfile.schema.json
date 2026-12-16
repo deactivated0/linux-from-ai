@@ -181,6 +181,113 @@
         "minLength": 1
       },
       "uniqueItems": true
+    },
+    "kernel_performance": {
+      "description": "Resolution summary for optional tuning; resolved choices must be backed by pinned inputs and evidence. Build output hashes belong in outputs.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "config_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "patch_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "uniqueItems": true
+        },
+        "profile_input_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "uniqueItems": true
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "feature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requested": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolved": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "resolved",
+                  "deferred",
+                  "not-selected",
+                  "pending"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "feature",
+              "requested",
+              "resolved",
+              "status",
+              "evidence",
+              "input_ids"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "resolved"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "resolved": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "config_sha256",
+        "patch_order",
+        "profile_input_ids",
+        "selections"
+      ]
     }
   },
   "required": [
@@ -213,6 +320,34 @@
           },
           "pending": {
             "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kernel_performance": {
+            "properties": {
+              "selections": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "not": {
+                        "const": "pending"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

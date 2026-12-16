@@ -11,3 +11,22 @@ All five JSON profiles are **draft plans**. They demonstrate configurable choice
 | [Embedded](embedded.json) | ARM64 candidate, board-aware kernel, BusyBox init and minimal userspace |
 
 For a package manager choice, replace the illustrative manager text with the exact selected compatible stack. For embedded hardware, confirm target architecture and board boot chain before resolving anything. The [profile schema](../schemas/profile.schema.json) supports custom component names; validation checks structure, not compatibility. See the [workflow](../docs/workflow.md).
+
+## Optional kernel performance preferences
+
+The optional `kernel.performance` object records requested tuning knobs separately from driver minimization. Existing profiles without it remain valid. A draft preset is a recommendation only; resolve compatible selections and obtain user approval before changing the build. Omitted options leave the baseline unchanged unless a necessary decision remains pending. For example:
+
+```json
+"performance": {
+  "preset": "custom",
+  "cpu_target": "znver2",
+  "fair_scheduler": "upstream",
+  "sched_ext": true,
+  "sched_ext_scheduler": "scx_lavd",
+  "tick_hz": 1000,
+  "lto": "thin",
+  "ntsync": true
+}
+```
+
+This fragment is an illustrative request, not a compatible configuration or build approval. Use it only on suitable target hardware and source after reviewing dependencies. See [kernel tuning](../docs/kernel-tuning.md).

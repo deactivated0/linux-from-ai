@@ -33,7 +33,10 @@
     "module_policy": "verify matching shipped modules",
     "tuning": [],
     "patches": [],
-    "compiler": null
+    "compiler": null,
+    "performance": {
+      "preset": "gaming"
+    }
   },
   "init": null,
   "userspace": {
@@ -84,6 +87,7 @@
   "pending_decisions": [
     "Target hardware and architecture",
     "Kernel release and final driver configuration",
+    "Optional kernel performance choices and compatibility; preset is a suggestion only",
     "Bootloader, storage layout and security requirements",
     "Runtime dependency and binary compatibility",
     "Backup, recovery and exact target approval"

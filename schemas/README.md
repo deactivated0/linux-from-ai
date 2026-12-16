@@ -10,3 +10,5 @@ JSON Schema Draft 2020-12, format version 1. Each schema defines the shape of an
 | [Checkpoint](checkpoint.schema.json) | Phase, progress, verified artifact references and resume requirements |
 
 Read [workflow](../docs/workflow.md) for semantic checks outside JSON Schema. No schema is an installation authorization. Schema validation is not a build, boot, security or compatibility test.
+
+Optional `kernel.performance` in a profile expresses requested tuning choices (including presets, CPU targets, schedulers, tick rate, preemption, LTO, profiling, networking and workload subsystems). Existing profiles remain valid. Optional `kernel_performance` in the lockfile records the requested/resolved feature summary, config digest, ordered patch artifact IDs and profile input IDs. The agent checks hardware compatibility, unique features/device rules, artifact references, exact config values and user approvals beyond schema constraints. See [kernel tuning](../docs/kernel-tuning.md).

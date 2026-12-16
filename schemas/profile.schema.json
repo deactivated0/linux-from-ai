@@ -186,6 +186,158 @@
             "null"
           ],
           "minLength": 1
+        },
+        "performance": {
+          "description": "Optional requested performance choices. Omitted fields do not authorize changes. Presets are recommendations; review and resolve individual settings before building.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preset": {
+              "enum": [
+                "minimal",
+                "balanced",
+                "gaming",
+                "throughput",
+                "power-sensitive",
+                "custom"
+              ]
+            },
+            "cpu_target": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Kernel-supported architecture/microarchitecture target; verify against actual target CPU and pinned build system."
+            },
+            "fair_scheduler": {
+              "enum": [
+                "kernel-default",
+                "upstream",
+                "bore",
+                "custom"
+              ]
+            },
+            "sched_ext": {
+              "type": "boolean"
+            },
+            "sched_ext_scheduler": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tick_hz": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Requested frequency; must be available in selected kernel Kconfig."
+            },
+            "preemption": {
+              "enum": [
+                "kernel-default",
+                "none",
+                "voluntary",
+                "full",
+                "dynamic",
+                "rt"
+              ]
+            },
+            "tickless": {
+              "enum": [
+                "kernel-default",
+                "periodic",
+                "idle",
+                "full"
+              ]
+            },
+            "lto": {
+              "enum": [
+                "kernel-default",
+                "off",
+                "thin",
+                "full"
+              ]
+            },
+            "profile_guided": {
+              "enum": [
+                "off",
+                "autofdo",
+                "propeller",
+                "autofdo-propeller",
+                "instrumented-pgo",
+                "custom"
+              ]
+            },
+            "tcp_congestion": {
+              "enum": [
+                "kernel-default",
+                "cubic",
+                "bbr",
+                "bbrv3",
+                "custom"
+              ]
+            },
+            "qdisc": {
+              "type": "string",
+              "minLength": 1
+            },
+            "io_schedulers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "device": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scheduler": {
+                    "enum": [
+                      "kernel-default",
+                      "none",
+                      "mq-deadline",
+                      "kyber",
+                      "bfq",
+                      "custom"
+                    ]
+                  }
+                },
+                "required": [
+                  "device",
+                  "scheduler"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "ntsync": {
+              "type": "boolean"
+            },
+            "kvm": {
+              "type": "boolean"
+            },
+            "custom_options": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "sched_ext_scheduler"
+                ]
+              },
+              "then": {
+                "required": [
+                  "sched_ext"
+                ],
+                "properties": {
+                  "sched_ext": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          ]
         }
       },
       "required": [

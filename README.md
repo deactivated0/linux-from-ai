@@ -91,6 +91,7 @@ The workflow deliberately separates design, build and installation. A cloned rep
 | **Architecture** | x86_64, ARM64 or another supported target |
 | **Kernel** | Custom upstream source build, stable, LTS, mainline RC, verified prebuilt CachyOS or other compatible external kernel |
 | **Kernel configuration** | tinyconfig, defconfig, existing .config, hardware-pruned configuration, user patches |
+| **Optional kernel performance** | CPU-specific targets, EEVDF/BORE, sched_ext, tick/preemption, LTO/AutoFDO, BBR, device I/O policies and gaming/virtualization features |
 | **Init system** | Dinit, systemd, OpenRC, runit, s6 or another compatible init |
 | **Userspace** | BusyBox, GNU, hybrid; musl or glibc |
 | **Software distribution** | Tracked native binaries, source builds, compatible package management, hybrid |
@@ -108,7 +109,24 @@ These are possibilities, not mandatory dependencies or claims that every combina
 
 The skill directs the agent to collect read-only hardware evidence, identify the target CPU architecture, PCI/USB devices, storage, GPU, network, audio, input and platform features, then map them to the selected kernel. It resolves driver dependencies and firmware rather than treating the currently loaded module list as complete.
 
-A tailored source kernel can omit unnecessary drivers when the selected compatibility policy permits. Prebuilt kernels retain their original configuration and must be assessed for ABI, module, firmware and boot compatibility.
+A tailored source kernel can omit unnecessary drivers when selected compatibility policy permits. Prebuilt kernels retain their original configuration and must be assessed for ABI, module, firmware and boot compatibility.
+
+### Build only the kernel you need. Tune it your way.
+
+Start with the drivers your hardware actually requires. Keep the boot, storage, input, recovery and security dependency closure, then choose optional performance features inspired by CachyOS.
+
+| Choose your direction | Example options |
+| :--- | :--- |
+| Minimal | Hardware-pruned upstream kernel, no extra performance patches |
+| Balanced | Compatible CPU target, preemption and sensible I/O |
+| Gaming / low latency | BORE or sched_ext, 1000 Hz, ntsync, Clang ThinLTO |
+| Throughput | CPU tuning, workload-specific I/O and TCP congestion control |
+| Power-sensitive | Tickless idle, lower tick overhead and hardware power features |
+| Custom | Select individual features, verified patches or none |
+
+These are suggestions, not mandatory defaults or guaranteed speedups. LFA checks the exact CPU, selected kernel version, configuration, toolchain and patch compatibility. It can offer profile-guided optimizations when valid profiles exist and defer profiling until after installation otherwise. Gaming applications and userspace ISA optimizations remain separate choices.
+
+[Explore the optional kernel tuning guide](docs/kernel-tuning.md).
 
 The agent must never assume a cloud runner or VM is your physical PC. If the target machine is unavailable, supply a sanitized inventory from it.
 

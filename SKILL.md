@@ -29,18 +29,20 @@ Present relevant choices in manageable groups; reuse prior user decisions.
 | Area | Decide with the user | Read |
 | :--- | :--- | :--- |
 | Target | Architecture, exact machine vs portable, required peripherals | [Hardware](skills/hardware.md) |
-| Kernel | Source or external binary, upstream stable/LTS/mainline RC or custom project, version, config (tinyconfig/defconfig/custom), patches, scheduler, modules, targets | [Kernel](skills/kernel.md) |
+| Kernel | Source or external binary, upstream stable/LTS/mainline RC or custom project, version, config (tinyconfig/defconfig/custom), driver minimization, optional CachyOS-inspired performance presets/individual choices, modules, targets | [Kernel](skills/kernel.md) |
 | Drivers | Device IDs, storage, graphics, networking, audio, USB, input, thermal, recovery, dependency closure | [Drivers](skills/drivers.md), [firmware](skills/firmware.md) |
 | Runtime | PID 1, service manager, GNU/BusyBox/hybrid, glibc/musl, shell, software sources, package manager or tracked native binaries | [Userspace](skills/userspace.md) |
 | Interface | CLI/headless, Wayland/X11, compositor, desktop/custom shell, toolkit, applications, audio, gaming runtime | [Desktop](skills/desktop.md) |
 | Boot/storage | Persistent or live, filesystem, encryption, bootloader, UEFI/BIOS, Secure Boot, TPM, swap, backup | [Installation](skills/installation.md) |
 | Priorities | Size, responsiveness, throughput, gaming, battery, portability, hardening, maintainability | [Optimization](skills/optimization.md) |
 
+For custom kernels, ask separately about the hardware-minimal baseline and optional performance settings. Offer CPU target, EEVDF/BORE, sched_ext, tick rate, preemption, LTO/AutoFDO, networking/I/O tuning and optional workload subsystems using [kernel tuning](docs/kernel-tuning.md). Allow none, a suggested preset, or individual selections. Obtain explicit agreement on added features and dependencies; verify the actual target CPU and exact source/patch compatibility. Never force a performance patchset or claim that a prebuilt kernel has been pruned.
+
 Ask for OS name/version and branding. Write truthful os-release metadata; LFA need not be the installed OS name. Ask whether an AI terminal is desired, and how it will be installed and maintained. No mandatory AI daemon, provider or package manager.
 
 ## 3. Resolve and review
 
-Use [compatibility](skills/compatibility.md) to classify hard blockers, trade-offs and uncertainties. Consult current trusted upstream sources for exact versions, platform requirements and ABI. For a source kernel, derive configuration from the pinned source and hardware evidence; a prebuilt kernel retains its original configuration.
+Use [compatibility](skills/compatibility.md) to classify hard blockers, trade-offs and uncertainties. Consult current trusted upstream sources for exact versions, platform requirements and ABI. For a source kernel, derive configuration from the pinned source and hardware evidence; a prebuilt kernel retains its original configuration. Resolve the optional kernel.performance profile against supported Kconfig and patch revisions. Review requested versus resolved choices; record any deferred profile-guided optimization and runtime dependencies.
 
 Save a draft or reviewed profile conforming to [profile schema](schemas/profile.schema.json). [Starter profiles](profiles/) are examples, not authorizations or verified builds. Keep hardware records in [hardware-report format](schemas/hardware-report.schema.json), resolve sources in a [lockfile](schemas/lockfile.schema.json) following [reproducibility](skills/reproducibility.md), and track progress with [checkpoints](skills/checkpoints.md).
 
