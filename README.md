@@ -167,34 +167,52 @@ A compatible agent may help maintain the system, but LFA does not require an AI 
 Meet LFA's AI-enhanced Tux mascot. The matching ASCII logo works as a custom Fastfetch logo independently of the installed distribution.
 
 ```text
-              .-""""""-.
-            .'      .-+ '.
-           /     o--'     \
-          |   \__    __/   |
-          |    (@)  (@)    |
-          |      .--.      |
-          |     /____\<    |
-           \    '----'    /
-          .-'._        _.'-.
-        .'  /  '------' \   '.
-       /   /             \    \
-      /   /               \ +-o\
-     |   |                 |    |
-     |   |                 |    |
-      \  \                 /   /
-       '._\               / _.'
-        .--'-._________.-'--.
-       /      \       /      \
-      /________\     /________\
+                 ..#######,.
+                ,############&.
+               /@88888MW@@,-,|\,
+              ,@MWW@MMWW&@,/  +,
+              ##*==%%8@##==%%8##
+              #\((@))|%%|((@))/#
+               8## .---^---. ####
+               /===\_._/===\ .##
+                888;.-------./;#8|
+             ,###.::;,,,;::%#.;@|
+            /###:::..,,,,,,,::#%;&'-o.
+           ,###;:::.........,::#%.;&%,#.
+          /###//::::...........::::;\\%8%%
+         /###/|:::::::::::::::::::;;|\\@%#.
+        /###/[[:::::::::::::::::::;;]]/\####
+       #####%;:::::::::::::::::::::;;*#####
+       .##%#i::::::::::::::::::::;.;####888%.
+    .-''''-._\#%:::::::::::::::::%/##_.-''''-.
+   /=======\%%|:::::::::::::::::;|%%/=======\
+  (_________)%%\;::::::::::::::%;/%%(_________)
+ /@@@%%@@@%%%%%%%\:%::::::::::%/%%%%%%@@@%%@@@\
+  '---/@@@%@@@)###############(@@@@%@@@#'---'
+        '-----'                   '-----'
 ```
 
-With [Fastfetch](https://github.com/fastfetch-cli/fastfetch) installed, run from the cloned repository:
+With [Fastfetch](https://github.com/fastfetch-cli/fastfetch) installed, run from the cloned repository to display the shaded, multicolor logo:
+
+```bash
+fastfetch --logo-type file --logo ./assets/fastfetch/logo-color.txt \
+  --logo-color-1 '38;2;125;130;134' \
+  --logo-color-2 '38;2;225;218;207' \
+  --logo-color-3 '38;2;246;68;72' \
+  --logo-color-4 '38;2;240;202;66' \
+  --logo-color-5 '38;2;150;147;142' \
+  --logo-color-6 '38;2;156;117;39'
+```
+
+The palette uses charcoal gray, cream, crimson and gold. The logo is 47 columns wide by 23 lines tall.
+
+For monochrome terminals, use the plain ASCII file instead:
 
 ```bash
 fastfetch --logo-type file-raw --logo ./assets/fastfetch/logo.txt
 ```
 
-The logo is optional and changes only the displayed artwork, not your actual operating system identity. [Download the ASCII logo](assets/fastfetch/logo.txt) · [Mascot artwork](assets/mascot.png) · [Social preview](assets/social-preview.jpg)
+The logo is optional and changes only the displayed artwork, not your actual operating system identity. [Plain ASCII logo](assets/fastfetch/logo.txt) · [Color logo](assets/fastfetch/logo-color.txt) · [Mascot artwork](assets/mascot.png) · [Social preview](assets/social-preview.jpg)
 
 ## Repository layout
 
@@ -207,7 +225,8 @@ linux-from-ai/
     ├── mascot.png               AI-enhanced Tux artwork
     ├── social-preview.jpg        Social and README banner
     └── fastfetch/
-        └── logo.txt             Custom ASCII logo
+        ├── logo.txt             Plain shaded ASCII logo
+        └── logo-color.txt       Fastfetch color-tagged ASCII logo
 ```
 
 ## Frequently asked questions
