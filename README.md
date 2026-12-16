@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-25c2a0?style=flat-square"></a>
-  <a href="SKILL.md"><img alt="AI agent skill" src="https://img.shields.io/badge/AI-Agent%20Skill-00bcd4?style=flat-square"></a>
+  <a href="SKILL.md"><img alt="AI agent skill" src="https://img.shields.io/badge/AI-Agent%20Skill-cd182c?style=flat-square"></a>
   <img alt="Hardware-aware" src="https://img.shields.io/badge/Hardware-Aware-f5a623?style=flat-square">
   <img alt="No fixed distribution" src="https://img.shields.io/badge/Linux-Fully%20Customizable-111827?style=flat-square">
 </p>
@@ -161,32 +161,31 @@ A compatible agent may help maintain the system, but LFA does not require an AI 
 ## Fastfetch mascot
 
 <p align="center">
-  <img src="assets/mascot.png" alt="Flat illustrated Tux mascot with a teal AI eyepiece and chip emblem" width="220">
+  <img src="assets/mascot.png" alt="Dark illustrated Tux mascot with crimson spiral eyes and minimal circuitry" width="220">
 </p>
 
 Meet LFA's AI-enhanced Tux mascot. The matching ASCII logo works as a custom Fastfetch logo independently of the installed distribution.
 
 ```text
               .-""""""-.
-            .'   o--.   '.
-           /    .--. \    \
-          |    ( o  ) .----.
-          |     '--'  | AI |
-          |    .----. '----'
-           \   \____/     /
-            '._        _.'
-          .-'' '------' ''-.
-        .'  /   .----.  \   '.
-       /   /  .-+----+-. \    \
-      /   /   | | AI | |  \    \
-     |   |    '-+----+-'   |    |
-     |   |      '----'     |    |
-      \  \                /    /
-       '._\              /  _.'
-           \            /_.'
-        .---'-.______.-'---.
-       /      /      \      \
-      /______/        \______\
+            .'      .-+ '.
+           /     o--'     \
+          |   \__    __/   |
+          |    (@)  (@)    |
+          |      .--.      |
+          |     /____\<    |
+           \    '----'    /
+          .-'._        _.'-.
+        .'  /  '------' \   '.
+       /   /             \    \
+      /   /               \ +-o\
+     |   |                 |    |
+     |   |                 |    |
+      \  \                 /   /
+       '._\               / _.'
+        .--'-._________.-'--.
+       /      \       /      \
+      /________\     /________\
 ```
 
 With [Fastfetch](https://github.com/fastfetch-cli/fastfetch) installed, run from the cloned repository:
