@@ -44,6 +44,14 @@ Automatically propose and resolve sensible system setup defaults from target har
 
 Offer baseline, desktop, server, high assurance or custom hardening after asking about the threat model. Preserve existing protections by default. Review kernel self-protection, boot trust, module signing, LSM policies, runtime sysctls, firewall, encryption, service isolation and integrity with [the hardening guide](docs/security-hardening.md). Explain compatibility with the selected performance settings, AI sandboxing, graphics, networking and recovery. Obtain explicit approval for consequential changes. Record selected controls in `security.hardening` and resolve their actual enforcement before claiming success.
 
+## Show choices before automatic selection
+
+At the start of the interview, show the main component choices and your recommended defaults in casual language. Include kernel source (custom build, upstream release or verified prebuilt), init system, interface (headless, TTY, desktop environment, compositor or custom shell), userspace, package manager or native binaries, filesystem and security. Offer free-form choices and ask whether to choose automatically.
+
+Automatic mode means the agent resolves unspecified choices. It must still display the options and explain its recommendations. Respect choices already supplied, group related decisions, and let the user override any recommendation. Avoid forcing a separate question for every setting. When a user requests a custom kernel, clarify source/version, build target, drivers and patches. For prebuilt kernels, verify origin, architecture and compatibility.
+
+For interface choices, offer desktop environments and standalone compositors or window managers, plus shells and headless options. Ask about existing configuration to preserve. For software management, offer compatible package managers, tracked native binaries, source builds or a hybrid. Explain the maintenance implications. Keep consequential installation approvals separate.
+
 ## 3. Resolve and review
 
 Use [compatibility](skills/compatibility.md) to classify hard blockers, trade-offs and uncertainties. Consult current trusted upstream sources for exact versions, platform requirements and ABI. For a source kernel, derive configuration from the pinned source and hardware evidence; a prebuilt kernel retains its original configuration. Resolve the optional kernel.performance profile against supported Kconfig and patch revisions. Review requested versus resolved choices; record any deferred profile-guided optimization and runtime dependencies.

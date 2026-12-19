@@ -13,3 +13,5 @@ Offer source builds, compatible package managers, tracked native binaries, or a 
 Use official releases or trusted compatible sources; resolve an AI terminal's architecture, runtime dependencies, TLS certificates and credentials if requested. Prefer independently verifiable native executables when available; do not pipe downloads into a privileged shell. If a tool requires an unsupported runtime, explain and offer alternatives. Keep build-only tools out of the installed root unless requested.
 
 For unspecified account and locale settings, resolve sensible defaults using [system setup](installation.md). Preserve existing identities where appropriate, stage nonsecret account configuration, and arrange private interactive credential entry. Never store plaintext passwords or expose them to the agent.
+
+Show init choices such as Dinit, systemd, OpenRC, runit and s6, and software management choices such as a compatible package manager, tracked native binaries, source builds or a hybrid. Offer a recommendation and explain maintenance costs. Automatic selection remains available.

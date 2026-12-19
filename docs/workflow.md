@@ -44,3 +44,7 @@ No VM, emulator, test container, spare test installation, or chroot smoke test i
 ## Recommendation style
 
 During each relevant phase, give a short, conversational recommendation based on the target evidence and goals. Explain why it fits, name a meaningful alternative if useful, and flag uncertainty. Resolve routine defaults automatically and summarize them together for review. Honor prior decisions and reserve questions for missing information or consequential approvals.
+
+## Interview menu
+
+Show kernel, init, interface, software management, storage and security alternatives alongside the agent's recommendation. Automatic mode selects defaults for unspecified settings and presents them for review. Users may override any choice or provide their own. Group questions and preserve existing decisions.

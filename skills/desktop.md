@@ -7,3 +7,5 @@ For a graphical system resolve GPU kernel driver, firmware, userspace graphics s
 For gaming check GPU feature support, 64/32-bit userspace where required, game runtime/Proton/Wine if chosen, controller/audio, CPU policy and required library versions. Verify game/platform compatibility independently; a kernel or Secure Boot setup does not guarantee anti-cheat or game support. Never claim FPS increases without measurements from the installed system.
 
 Record mandatory vs optional services and applications. Leave unnecessary GUI/audio components out of a headless or CLI build. See [compatibility](compatibility.md).
+
+Offer headless, TTY, desktop environments, standalone Wayland/X11 compositors or window managers, and custom shells. Include examples appropriate to the hardware and preferences. Ask about preserving existing desktop configuration. Explain the recommendation and let the user override it.

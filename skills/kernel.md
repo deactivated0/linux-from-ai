@@ -43,3 +43,5 @@ Use [compatibility](compatibility.md), [optimization](optimization.md) and [repr
 ## Assess hardware suitability
 
 Before offering performance presets, follow the [hardware suitability assessment](../docs/kernel-tuning.md#hardware-suitability-assessment). Classify support and expected benefit separately for each option using target evidence. Explain unsupported features and offer compatible alternatives. Old hardware can still benefit from some scheduler or kernel improvements. Keep the baseline when evidence is missing and ask the user only for information needed to resolve important choices.
+
+During the interview, explicitly offer a custom source build, an upstream release or a verified prebuilt kernel. Ask about the desired version, patches and configuration when relevant. Explain your recommended choice based on the target hardware and workload.
