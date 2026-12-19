@@ -169,6 +169,9 @@ Start with one of the editable [starter profiles](profiles/), or describe your o
 | [**Minimal Linux**](profiles/minimal.json) | Build a persistent x86_64 system using a small custom kernel, Dinit, BusyBox, Btrfs and a CLI, with tracked native binaries instead of a package manager. |
 | [**Gaming Linux**](profiles/gaming.json) | Use a verified performance-oriented kernel, appropriate GPU drivers, Vulkan, a Wayland interface and the required gaming runtime. Keep Secure Boot intact. |
 | [**Custom desktop**](profiles/desktop.json) | Design a Wayland environment with my preferred compositor, shell, terminal, GUI toolkit and applications. |
+| **Console Linux** | Build a controller-first gaming console with a fullscreen launcher, emulator or game integration, and a quick boot path inspired by Batocera. |
+| **IoT device** | Build a small networked device with selected sensors, secure connectivity, a watchdog and a recoverable update mechanism. |
+| **Specific device** | Target my exact handheld, single-board computer, kiosk, router or appliance using its board-specific boot chain, drivers and interface. |
 | **Developer workstation** | Choose a stable kernel, a compatible libc/toolchain, a development environment and an update strategy. |
 | [**Headless server**](profiles/server.json) | Configure a workload-specific kernel, minimal services, secure networking and an auditable update/recovery process. |
 | [**Embedded appliance**](profiles/embedded.json) | Begin with board-specific kernel and boot requirements, small userspace and only the required devices. |

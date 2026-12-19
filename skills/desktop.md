@@ -9,3 +9,5 @@ For gaming check GPU feature support, 64/32-bit userspace where required, game r
 Record mandatory vs optional services and applications. Leave unnecessary GUI/audio components out of a headless or CLI build. See [compatibility](compatibility.md).
 
 Offer headless, TTY, desktop environments, standalone Wayland/X11 compositors or window managers, and custom shells. Include examples appropriate to the hardware and preferences. Ask about preserving existing desktop configuration. Explain the recommendation and let the user override it.
+
+For console-style gaming, offer a fullscreen controller-first launcher, session management, GPU/audio support, display scaling and optional emulator integration. For IoT and appliances, consider headless operation, a kiosk interface or a device-specific UI. Resolve board drivers, firmware and recovery through the hardware and installation modules.

@@ -93,3 +93,7 @@ Cover kernel, drivers, performance, hardening, init, userspace, storage, boot, a
 ## Account choices
 
 Show the account and privilege menu in [system setup](skills/installation.md#account-and-privilege-menu). Offer own password, passwordless local login, passwordless sudo, both, locally generated password or automatic selection. Explain risks and preserve private credential entry. Automatic mode defaults to authenticated login and privilege escalation.
+
+## Console, IoT and device-specific builds
+
+Offer console-style gaming systems, IoT devices and custom hardware appliances as interview options. For console systems, ask about controllers, display, games/emulators, suspend, audio and boot-to-launcher behavior. For IoT, resolve connectivity, sensors, power, watchdog, remote management, security and update recovery. For specific devices, identify the exact board revision, SoC, boot chain, device tree, firmware and supported drivers. Recommend a compatible architecture and interface based on evidence. Allow free-form device requests and automatic recommendations.

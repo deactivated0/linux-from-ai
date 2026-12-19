@@ -48,3 +48,11 @@ Add a `security.hardening` object to request a policy. Omitted settings preserve
 ```
 
 This is a preference example and requires compatibility and policy review. See [optional hardening](../docs/security-hardening.md).
+
+## Additional build directions
+
+* **Console Linux:** A Batocera-style controller-first system with a fullscreen launcher, GPU/audio support, optional emulators and a safe update path. Resolve game and emulator licenses separately.
+* **IoT device:** A small headless or local-control system with board-specific networking, sensors, watchdog, authentication and recoverable updates.
+* **Specific device:** A handheld, router, kiosk, single-board computer or other appliance. Request the exact model and revision, boot chain and hardware inventory before selecting drivers and firmware.
+
+These are interview directions that can be expressed in a draft profile. Existing JSON examples remain starting points.
