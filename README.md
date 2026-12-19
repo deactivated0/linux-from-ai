@@ -116,7 +116,7 @@ The workflow deliberately separates design, build and installation. A cloned rep
 | **Graphics and audio** | GPU-specific drivers, Mesa/vendor userspace, Vulkan/OpenGL, ALSA, PipeWire |
 | **Filesystem** | Btrfs, ext4, XFS or another supported filesystem; compression and encryption |
 | **Boot** | Limine, GRUB or another compatible bootloader; UEFI or BIOS as appropriate |
-| **Security** | Secure Boot, TPM, disk encryption, backups, signing and rollback |
+| **Security** | Secure Boot, TPM, disk encryption, backups, signing, rollback and optional hardening profiles |
 | **Optimization** | Minimal installed size, low latency, gaming, stability, battery life, hardening or portability |
 
 These are possibilities, not mandatory dependencies or claims that every combination works. Compatibility is resolved for each individual build.
@@ -145,6 +145,12 @@ These are suggestions, not mandatory defaults or guaranteed speedups. LFA checks
 [Explore the optional kernel tuning guide](docs/kernel-tuning.md).
 
 The agent must never assume a cloud runner or VM is your physical PC. If the target machine is unavailable, supply a sanitized inventory from it.
+
+## Optional security hardening
+
+Choose a baseline, desktop, server, high assurance or custom policy. LFA can guide you through kernel self-protection, signed boot and modules, AppArmor or SELinux, Landlock, sysctls, firewall rules, encryption and service isolation.
+
+The agent reviews your workload, hardware, recovery path and compatibility before proposing changes. Existing protections are preserved. Enforcement and boot trust require the appropriate kernel, userspace policies and approved configuration. See the [hardening guide](docs/security-hardening.md).
 
 ## What can I build?
 

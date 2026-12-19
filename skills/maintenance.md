@@ -9,3 +9,5 @@ Support the selected package manager, source build or tracked native-binary mode
 5. Record actual outcome, file manifest and updated lock only after successful application. Do not reboot automatically. Post-install observations are separate from staging checks.
 
 An AI terminal can assist on demand or report available updates by user choice. No unrestricted root daemon, secret leakage or unattended destructive update. Use [recovery](recovery.md) and [checkpoints](checkpoints.md) for interruptions or rollback.
+
+For hardened systems, review policy and signing changes with each update. Preserve trusted boot artifacts, recovery keys and access rules. Check whether kernel, init or application changes invalidate LSM policies, module signatures or sandbox requirements. Use read-only post-boot observations when requested.

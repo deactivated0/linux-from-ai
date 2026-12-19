@@ -75,7 +75,10 @@
   "security": {
     "secure_boot": "preserve",
     "tpm": "preserve",
-    "authentication": null
+    "authentication": null,
+    "hardening": {
+      "preset": "baseline"
+    }
   },
   "maintenance": {
     "update_policy": "reviewed pinned updates with installed file ownership",

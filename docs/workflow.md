@@ -29,6 +29,7 @@ The draft files in [examples](../examples/) intentionally contain no invented ha
 
 - Target architecture, required CPU instructions, libc/loader and application ABI match.
 - Optional kernel performance preferences are resolved against the exact CPU, kernel revision, normalized Kconfig, patch order, toolchain, compiler flags and added dependency closure. No unselected features, unsupported flags or claimed profiling without valid profiles. Check build-time and runtime settings separately.
+- Selected security controls have compatible kernel support, policy files, boot trust, recovery and access rules. Record enforcement as unobserved until checked after the user boots.
 - Required driver/modalias mapping, transitive Kconfig dependencies, early root storage and filesystem support are recorded.
 - Firmware files and symlink targets, microcode, module release and initramfs contents agree with the chosen kernel.
 - Trust evidence and artifact/file checksums match; no unresolved required source or dependency remains.

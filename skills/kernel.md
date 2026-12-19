@@ -30,6 +30,10 @@ Use [the tuning guide](../docs/kernel-tuning.md) for actionable choices and depe
 5. Record selected versus actually resolved options, final .config hash, actual build flags, patch order and SHA-256 hashes, compiler/linker, profile provenance where applicable, kernel/module artifacts, and dependencies. Build only on request, using kernel-supported compiler/architecture settings. Do not blindly inject application CFLAGS, -march=native, unsafe math flags or disable mitigations to obtain performance.
 6. Check configuration and static artifact metadata without booting or running the assembled OS. Maintain a recovery kernel or recovery path as agreed. Apply runtime settings only to the approved target using its chosen init/device manager; validate availability after the user-controlled first boot, recording actual observations separately.
 
+## Optional hardening
+
+Use the [security hardening guide](../docs/security-hardening.md) to select compatible kernel self-protection, signing, lockdown and LSM settings. Check actual Kconfig and boot policy for the pinned revision. Preserve required drivers and mitigations. Prebuilt kernels can only provide their shipped capabilities. Review security and performance choices together, particularly BPF, user namespaces and external modules.
+
 ## Prebuilt kernels
 
 Verify official package/artifact origin, exact architecture, ABI, config, module release, required firmware, initramfs, filesystem/storage support, signing and external module prerequisites. Extract only what is compatible; do not assume a distribution-specific package works independently. An existing binary kernel is not hardware-pruned by excluding module files. Preserve version-matched modules and do not edit signed images. Build-time options cannot be changed on a prebuilt image; inspect shipped features and offer only supported runtime settings, a matching variant or an explicitly approved source build. If a requirement cannot be fulfilled, ask the user to choose an alternative.

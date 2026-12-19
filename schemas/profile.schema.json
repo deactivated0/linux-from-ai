@@ -595,6 +595,104 @@
             "null"
           ],
           "minLength": 1
+        },
+        "hardening": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional requested hardening choices. Presets require review and do not authorize enforcement.",
+          "properties": {
+            "preset": {
+              "enum": [
+                "baseline",
+                "desktop",
+                "server",
+                "high-assurance",
+                "custom"
+              ]
+            },
+            "threat_model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kernel_self_protection": {
+              "enum": [
+                "preserve",
+                "recommended",
+                "custom"
+              ]
+            },
+            "boot_trust": {
+              "enum": [
+                "preserve",
+                "secure-boot",
+                "verified-chain",
+                "custom"
+              ]
+            },
+            "module_signing": {
+              "enum": [
+                "preserve",
+                "verify",
+                "enforce",
+                "builtin-only",
+                "custom"
+              ]
+            },
+            "lsm": {
+              "enum": [
+                "preserve",
+                "apparmor",
+                "selinux",
+                "custom"
+              ]
+            },
+            "landlock": {
+              "type": "boolean"
+            },
+            "runtime_sysctls": {
+              "enum": [
+                "preserve",
+                "balanced",
+                "strict",
+                "custom"
+              ]
+            },
+            "firewall": {
+              "enum": [
+                "preserve",
+                "disabled",
+                "inbound-allowlist",
+                "custom"
+              ]
+            },
+            "encryption": {
+              "enum": [
+                "preserve",
+                "luks2",
+                "custom"
+              ]
+            },
+            "service_sandboxing": {
+              "type": "boolean"
+            },
+            "integrity": {
+              "enum": [
+                "preserve",
+                "ima",
+                "dm-verity",
+                "fs-verity",
+                "custom"
+              ]
+            },
+            "custom_controls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [

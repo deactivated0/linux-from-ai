@@ -8,6 +8,9 @@ Classify every issue as a hard blocker, an explicit trade-off or unknown. Record
 | Optional performance patches and selected kernel | Exact base revision, patch order, upstream equivalents, Kconfig dependencies, conflicts and maintenance |
 | CPU scheduler, BPF and init | Compatible fair scheduler/sched_ext, BTF and userspace scheduler ABI, safe fallback and one active service |
 | Compiler/LTO/PGO and kernel modules | Supported compiler/linker and target, representative profile provenance, external module ABI and signing |
+| Security policy and workload | Check LSM ordering and loaded policies, user namespaces, BPF, AI sandboxing and external modules |
+| Boot trust and encryption | Verify actual firmware chain, signed boot artifacts, early unlock, recovery keys and existing OS access |
+| Firewall and remote access | Preserve required connectivity, IPv6 control traffic, administration and rollback |
 | Kernel and boot root | Matching storage, filesystem, crypto, initramfs and module version |
 | Custom tinyconfig and userspace | Required syscalls, dev/proc/sysfs, namespaces and platform features |
 | External kernel and independent userspace | Module ABI, package scripts, firmware, signing, boot prerequisites |

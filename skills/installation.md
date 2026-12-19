@@ -8,6 +8,8 @@ Identify the target explicitly, including local disk identity, partition layout,
 
 Use a dedicated staging workspace and explicit TARGET_ROOT, never host /. Check its canonical path, mount boundaries and symlinks before writing. Resolve all boot-critical blockers and the non-booting integrity gate. Show exact intended operations, physical target, impact, existing data to preserve, space requirements, backup and recovery plan. Ask for explicit approval for partitioning, formatting, overwrites, mounts affecting existing data, boot entry or security changes and other consequential actions. Do not take a profile or checkpoint as authorization.
 
+If optional hardening is selected, review the [hardening guide](../docs/security-hardening.md). Record the exact signing chain, policy and firewall changes, recovery access, encryption unlock and rollback. Stage target policies without applying them to the host. Never enroll keys, format disks or change live access rules without the relevant explicit approval.
+
 ## Deploy
 
 Recheck the approved disk identity and current mounts immediately before changes. Stop on ambiguity, changed identity or scope. Install to the approved filesystem; preserve existing OS/EFI entries unless explicitly approved otherwise. Create selected root layout, metadata, init services, users, mounts, modules/firmware, bootloader config and boot artifacts. Maintain correct permissions and file ownership. Verify root/boot parameters, matching modules and trusted signing chain without booting. Keep secrets protected; never silently disable Secure Boot, TPM, encryption or auth. Backups are distinct from snapshots.

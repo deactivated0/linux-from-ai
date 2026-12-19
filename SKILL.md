@@ -40,6 +40,10 @@ For custom kernels, ask separately about the hardware-minimal baseline and optio
 
 Ask for OS name/version and branding. Write truthful os-release metadata; LFA need not be the installed OS name. Ask whether an AI terminal is desired, and how it will be installed and maintained. No mandatory AI daemon, provider or package manager.
 
+### Optional security hardening
+
+Offer baseline, desktop, server, high assurance or custom hardening after asking about the threat model. Preserve existing protections by default. Review kernel self-protection, boot trust, module signing, LSM policies, runtime sysctls, firewall, encryption, service isolation and integrity with [the hardening guide](docs/security-hardening.md). Explain compatibility with the selected performance settings, AI sandboxing, graphics, networking and recovery. Obtain explicit approval for consequential changes. Record selected controls in `security.hardening` and resolve their actual enforcement before claiming success.
+
 ## 3. Resolve and review
 
 Use [compatibility](skills/compatibility.md) to classify hard blockers, trade-offs and uncertainties. Consult current trusted upstream sources for exact versions, platform requirements and ABI. For a source kernel, derive configuration from the pinned source and hardware evidence; a prebuilt kernel retains its original configuration. Resolve the optional kernel.performance profile against supported Kconfig and patch revisions. Review requested versus resolved choices; record any deferred profile-guided optimization and runtime dependencies.
@@ -68,6 +72,6 @@ The first real boot is user-controlled after installation. Use [recovery](skills
 
 Follow [maintenance](skills/maintenance.md) for source/package/native-binary updates, manifests, dependency and compatibility review, backups and rollback. Use [checkpoints](skills/checkpoints.md) to resume without re-executing dangerous actions.
 
-Deliver the profile, hardware evidence, selected versions and sources, lockfile and artifact hashes where available, install or build instructions appropriate to the requested scope, actual completed status, remaining blockers, and maintenance/recovery guidance. Separate estimates from measurements. No invented FPS, boot time, size, RAM or compatibility claims.
+Deliver the profile, hardware evidence, selected versions and sources, lockfile and artifact hashes where available, install or build instructions appropriate to the requested scope, actual completed status, remaining blockers, and maintenance/recovery guidance. Separate estimates from measurements. No invented FPS, boot time, size, RAM or compatibility claims. Report requested and observed security controls separately.
 
 For an agent integration, read [agent setup](docs/agent-setup.md). For development, read [contributing](CONTRIBUTING.md).

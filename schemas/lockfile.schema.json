@@ -288,6 +288,104 @@
         "profile_input_ids",
         "selections"
       ]
+    },
+    "security_hardening": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Resolution and evidence for requested security controls. Never store secrets.",
+      "properties": {
+        "config_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "uniqueItems": true
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "feature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requested": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolved": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "resolved",
+                  "deferred",
+                  "not-selected",
+                  "pending"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "feature",
+              "requested",
+              "resolved",
+              "status",
+              "evidence",
+              "input_ids"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "resolved"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "resolved": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "config_sha256",
+        "policy_artifact_ids",
+        "selections"
+      ]
     }
   },
   "required": [
@@ -335,6 +433,34 @@
       "then": {
         "properties": {
           "kernel_performance": {
+            "properties": {
+              "selections": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "not": {
+                        "const": "pending"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "security_hardening": {
             "properties": {
               "selections": {
                 "items": {

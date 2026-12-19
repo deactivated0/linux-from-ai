@@ -30,3 +30,21 @@ The optional `kernel.performance` object records requested tuning knobs separate
 ```
 
 This fragment is an illustrative request, not a compatible configuration or build approval. Use it only on suitable target hardware and source after reviewing dependencies. See [kernel tuning](../docs/kernel-tuning.md).
+
+## Optional hardening preferences
+
+Add a `security.hardening` object to request a policy. Omitted settings preserve the existing baseline or remain undecided. For example, a draft request could be
+
+```json
+{
+  "preset": "custom",
+  "threat_model": "Desktop with untrusted applications",
+  "kernel_self_protection": "recommended",
+  "boot_trust": "preserve",
+  "lsm": "apparmor",
+  "firewall": "inbound-allowlist",
+  "service_sandboxing": true
+}
+```
+
+This is a preference example and requires compatibility and policy review. See [optional hardening](../docs/security-hardening.md).
