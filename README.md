@@ -338,3 +338,7 @@ The project-authored skill, documentation and ASCII logo are available under the
 Tux was originally created by Larry Ewing (lewing@isc.tamu.edu) using GIMP. LFA's mascot and banner are AI-generated visual tributes to Tux. Linux is a registered trademark of Linus Torvalds. LFA is independent and is not affiliated with the official Linux From Scratch project.
 
 <p align="center"><strong>Build the Linux you want, not the Linux somebody else chose for you.</strong></p>
+
+## Account setup choices
+
+LFA offers your own password, passwordless local login, passwordless sudo, both passwordless, a locally generated password or automatic setup. Login and privilege policies can be combined independently. Passwordless sudo requires explicit approval. See [the account menu](skills/installation.md#account-and-privilege-menu).

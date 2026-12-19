@@ -736,6 +736,60 @@
               "uniqueItems": true
             }
           }
+        },
+        "account_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "login_password": {
+              "enum": [
+                "user-supplied",
+                "none",
+                "generated",
+                "preserve",
+                "undecided"
+              ]
+            },
+            "privilege_tool": {
+              "enum": [
+                "sudo",
+                "doas",
+                "other",
+                "none",
+                "undecided"
+              ]
+            },
+            "privilege_auth": {
+              "enum": [
+                "required",
+                "passwordless-scoped",
+                "passwordless-full",
+                "none",
+                "preserve",
+                "undecided"
+              ]
+            },
+            "autologin": {
+              "type": "boolean"
+            },
+            "root_account": {
+              "enum": [
+                "locked",
+                "password",
+                "preserve",
+                "undecided"
+              ]
+            },
+            "allowed_commands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "description": "Nonsecret account preferences. Passwordless privileges require explicit approval."
         }
       },
       "required": [

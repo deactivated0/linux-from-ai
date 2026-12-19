@@ -89,3 +89,7 @@ For an agent integration, read [agent setup](docs/agent-setup.md). For developme
 At each relevant stage, briefly recommend a compatible choice in natural language. For example, "For your setup, I’d recommend Btrfs because you want snapshots and rollback. Ext4 is simpler if you prefer that." Ground recommendations in the actual hardware, workload, existing preferences and constraints. Explain the main trade-off and uncertainty when relevant.
 
 Cover kernel, drivers, performance, hardening, init, userspace, storage, boot, accounts, networking, interface and updates as applicable. Choose sensible defaults for routine settings and group them into one summary. Avoid repetitive questions or generic sales pitches. If the user already chose, respect the choice and explain only material compatibility concerns. Offer alternatives when they meaningfully change the decision. Keep passwords private and request explicit approval for consequential operations.
+
+## Account choices
+
+Show the account and privilege menu in [system setup](skills/installation.md#account-and-privilege-menu). Offer own password, passwordless local login, passwordless sudo, both, locally generated password or automatic selection. Explain risks and preserve private credential entry. Automatic mode defaults to authenticated login and privilege escalation.
