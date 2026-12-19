@@ -140,7 +140,7 @@ Start with the drivers your hardware actually requires. Keep the boot, storage, 
 | Power-sensitive | Tickless idle, lower tick overhead and hardware power features |
 | Custom | Select individual features, verified patches or none |
 
-These are suggestions, not mandatory defaults or guaranteed speedups. LFA checks the exact CPU, selected kernel version, configuration, toolchain and patch compatibility. It can offer profile-guided optimizations when valid profiles exist and defer profiling until after installation otherwise. Gaming applications and userspace ISA optimizations remain separate choices.
+The agent first checks whether your hardware supports each option and whether it is likely to help your workload. It explains limitations on older CPUs and recommends compatible alternatives. These are suggestions, not mandatory defaults or guaranteed speedups. LFA checks the exact CPU, selected kernel version, configuration, toolchain and patch compatibility. It can offer profile-guided optimizations when valid profiles exist and defer profiling until after installation otherwise. Gaming applications and userspace ISA optimizations remain separate choices.
 
 [Explore the optional kernel tuning guide](docs/kernel-tuning.md).
 

@@ -24,3 +24,5 @@ Inventory CPU/vendor/features, platform and chipset, GPU/display, audio, storage
 ## Hardware report
 
 Use [hardware-report schema](../schemas/hardware-report.schema.json). Classify components as required, optional, excluded or unresolved with rationale. Include architecture, boot mode, evidence source and the selected kernel revision once known. Do not equate a presently loaded module with complete future hardware support. When a target cannot be inspected, identify missing evidence and limit work to planning or a clearly portable staged build. Send device IDs, aliases and dependency decisions to [drivers](drivers.md) and [firmware](firmware.md).
+
+For optional performance recommendations, collect the target CPU's architecture and instruction flags, available memory and storage, workload and portability requirements. Record evidence provenance and unknowns. Follow the [kernel suitability guide](../docs/kernel-tuning.md#hardware-suitability-assessment); do not use the build host as a proxy.

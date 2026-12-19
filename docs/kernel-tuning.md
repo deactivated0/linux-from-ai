@@ -67,3 +67,11 @@ Proton-CachyOS, Steam/Wayland integration, NVIDIA HDR, FSR/DLSS, Vulkan, game ov
 - [Linux AutoFDO](https://docs.kernel.org/dev-tools/autofdo.html) and [Propeller](https://docs.kernel.org/dev-tools/propeller.html)
 - [Linux block scheduler selection](https://docs.kernel.org/block/switching-sched.html)
 - [Original inspiration video](https://www.youtube.com/watch?v=0hMot4ZoEOQ) (concepts must be checked against primary sources and the pinned kernel, not accepted as build instructions).
+
+## Hardware suitability assessment
+
+Before recommending a preset, assess each optimization independently using the target CPU architecture, instruction flags, OS extended-state support where relevant, kernel version, toolchain, available RAM/storage, workload and portability needs. Use evidence from the physical target or a clearly identified inventory. Never infer the target from the build host.
+
+Classify each option as **supported**, **conditional**, **unsupported** or **unknown**. Separately assess likely benefit as **likely useful**, **uncertain** or **unlikely useful**, with reasons. A supported feature can still be a poor fit. Older CPUs may lack AVX2 or AVX-512, while features such as scheduling changes can still be available. Avoid blanket conclusions based on CPU age.
+
+For unsupported targets, explain the missing requirement and offer a compatible generic build or a less demanding option. For uncertain benefits, say so and retain the baseline unless the user chooses otherwise. Do not promise speedups or require pre-installation boot tests. Offer optional measurements after installation. Report evidence, dependencies, trade-offs and confidence for every recommendation. The user retains the final choice among compatible options.

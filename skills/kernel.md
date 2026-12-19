@@ -39,3 +39,7 @@ Use the [security hardening guide](../docs/security-hardening.md) to select comp
 Verify official package/artifact origin, exact architecture, ABI, config, module release, required firmware, initramfs, filesystem/storage support, signing and external module prerequisites. Extract only what is compatible; do not assume a distribution-specific package works independently. An existing binary kernel is not hardware-pruned by excluding module files. Preserve version-matched modules and do not edit signed images. Build-time options cannot be changed on a prebuilt image; inspect shipped features and offer only supported runtime settings, a matching variant or an explicitly approved source build. If a requirement cannot be fulfilled, ask the user to choose an alternative.
 
 Use [compatibility](compatibility.md), [optimization](optimization.md) and [reproducibility](reproducibility.md). No pre-installation boot testing, fabricated performance measurements or mandatory third-party patchset.
+
+## Assess hardware suitability
+
+Before offering performance presets, follow the [hardware suitability assessment](../docs/kernel-tuning.md#hardware-suitability-assessment). Classify support and expected benefit separately for each option using target evidence. Explain unsupported features and offer compatible alternatives. Old hardware can still benefit from some scheduler or kernel improvements. Keep the baseline when evidence is missing and ask the user only for information needed to resolve important choices.
