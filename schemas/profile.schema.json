@@ -43,6 +43,49 @@
             "null"
           ],
           "minLength": 1
+        },
+        "hostname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "username": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "locale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "keyboard": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "credential_setup": {
+          "enum": [
+            "private-interactive",
+            "deferred",
+            "preserve",
+            "undecided"
+          ]
         }
       },
       "required": [

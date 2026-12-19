@@ -152,6 +152,10 @@ Choose a baseline, desktop, server, high assurance or custom policy. LFA can gui
 
 The agent reviews your workload, hardware, recovery path and compatibility before proposing changes. Existing protections are preserved. Enforcement and boot trust require the appropriate kernel, userspace policies and approved configuration. See the [hardening guide](docs/security-hardening.md).
 
+## Automatic system setup
+
+LFA can choose the hostname, username, locale, keyboard, timezone, filesystem, encryption recommendation, bootloader, swap and login settings from your hardware and preferences. The agent presents one summary for review and accepts overrides. Passwords are entered privately in a trusted terminal. Disk and security changes still require approval.
+
 ## What can I build?
 
 Start with one of the editable [starter profiles](profiles/), or describe your own system. These are draft choices, not prebuilt distributions, verified compatibility or installation permission.

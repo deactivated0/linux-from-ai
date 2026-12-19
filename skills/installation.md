@@ -2,6 +2,14 @@
 
 No VM, emulator, chroot smoke test, test operating system or spare test installation. Build/configuration probes and static inspection of staged files are allowed. This reduces first-boot confidence; tell the user. ISO/live media are optional only when requested.
 
+## Automatic system setup
+
+Choose sensible defaults for unspecified settings from the target hardware, workload, firmware and existing preferences. Preserve an existing hostname, user data and accounts when appropriate. Otherwise derive a valid nonidentifying hostname from the chosen OS name and a collision-free username from an explicitly supplied name or neutral default. Verify naming rules and collisions. Never infer credentials from a username.
+
+Resolve filesystem and compression, optional encryption and unlock method, bootloader, swap or zram, locale, keyboard layout, timezone, login method and privilege policy. Prefer observed settings where reliable. Use clearly labeled defaults for unknown locale settings and make them editable. Present a single summary of automatic choices and allow overrides. Encryption requires a reviewed recovery plan and explicit approval before formatting or changing existing storage.
+
+Prompt for passwords and encryption passphrases directly through a trusted terminal tool with echo disabled and confirmation. Never ask the user to paste secrets into chat or pass them through agent-visible arguments, logs or profiles. If no secure input channel exists, defer credential setup to a local interactive step before first login. Use a locked root account with an approved privilege mechanism where supported, or a private root password prompt when needed. Never create a blank password or silently enable passwordless root access. Record only completion status and nonsecret settings.
+
 ## Plan and approve
 
 Identify the target explicitly, including local disk identity, partition layout, mounts, filesystems, existing OS/EFI entries, firmware mode and security state. Clarify persistent vs live/removable, filesystem (Btrfs/ext4/other), root layout, compression, swap, encryption, bootloader, initramfs, Secure Boot/TPM, authentication and recovery. Keep secrets and identifying disk IDs local.
