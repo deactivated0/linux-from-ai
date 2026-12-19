@@ -1,11 +1,12 @@
 # Starter profiles
 
-All five JSON profiles are **draft plans**. They demonstrate configurable choices with no fixed distro defaults, exact versions, detected devices, or installation authorizations. Copy a profile into a private build workspace and have the agent complete it with you. Replace any illustrative choice with your preferred compatible component.
+All six JSON profiles are **draft plans**. They demonstrate configurable choices with no fixed distro defaults, exact versions, detected devices, or installation authorizations. Copy a profile into a private build workspace and have the agent complete it with you. Replace any illustrative choice with your preferred compatible component.
 
 | Profile | Illustrative direction |
 | :--- | :--- |
 | [Minimal](minimal.json) | Tinyconfig-based kernel, Dinit, BusyBox, Btrfs, tracked native software |
 | [Gaming](gaming.json) | Candidate external performance kernel, Wayland, compatible 32-bit runtime |
+| [Console](console.json) | Controller-first retro, modern PC gaming or custom console plan, with hardware and frontend choices pending |
 | [Desktop](desktop.json) | Source kernel, OpenRC, GNU userspace and user-selected Wayland environment |
 | [Server](server.json) | Longterm kernel, s6, GNU tools, headless services |
 | [Embedded](embedded.json) | ARM64 candidate, board-aware kernel, BusyBox init and minimal userspace |
@@ -51,7 +52,7 @@ This is a preference example and requires compatibility and policy review. See [
 
 ## Additional build directions
 
-* **Console Linux:** A Batocera-style controller-first system with a fullscreen launcher, GPU/audio support, optional emulators and a safe update path. Resolve game and emulator licenses separately.
+* **Console Linux:** Use the [console draft](console.json) and [reference guide](../docs/console-linux.md) for retro, modern PC gaming, CRT arcade or a custom direction. Resolve game and emulator licenses separately.
 * **IoT device:** A small headless or local-control system with board-specific networking, sensors, watchdog, authentication and recoverable updates.
 * **Specific device:** A handheld, router, kiosk, single-board computer or other appliance. Request the exact model and revision, boot chain and hardware inventory before selecting drivers and firmware.
 
