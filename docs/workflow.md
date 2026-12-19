@@ -40,3 +40,7 @@ The draft files in [examples](../examples/) intentionally contain no invented ha
 The agent must validate schemas and cross-file relationships: matching profile IDs, exact stored file hashes, unique artifact IDs and resolvable dependencies, and evidence consistent with the chosen versions. JSON Schema alone cannot enforce hardware compatibility or guarantee safe installation.
 
 No VM, emulator, test container, spare test installation, or chroot smoke test is part of this workflow. Non-booting integrity checks do not prove the OS will boot. Record failed/unknown gates, stop for critical blockers, and report actual observations only after the installed OS is booted by the user.
+
+## Recommendation style
+
+During each relevant phase, give a short, conversational recommendation based on the target evidence and goals. Explain why it fits, name a meaningful alternative if useful, and flag uncertainty. Resolve routine defaults automatically and summarize them together for review. Honor prior decisions and reserve questions for missing information or consequential approvals.

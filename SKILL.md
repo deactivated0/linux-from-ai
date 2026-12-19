@@ -75,3 +75,9 @@ Follow [maintenance](skills/maintenance.md) for source/package/native-binary upd
 Deliver the profile, hardware evidence, selected versions and sources, lockfile and artifact hashes where available, install or build instructions appropriate to the requested scope, actual completed status, remaining blockers, and maintenance/recovery guidance. Separate estimates from measurements. No invented FPS, boot time, size, RAM or compatibility claims. Report requested and observed security controls separately.
 
 For an agent integration, read [agent setup](docs/agent-setup.md). For development, read [contributing](CONTRIBUTING.md).
+
+## Conversational recommendations
+
+At each relevant stage, briefly recommend a compatible choice in natural language. For example, "For your setup, I’d recommend Btrfs because you want snapshots and rollback. Ext4 is simpler if you prefer that." Ground recommendations in the actual hardware, workload, existing preferences and constraints. Explain the main trade-off and uncertainty when relevant.
+
+Cover kernel, drivers, performance, hardening, init, userspace, storage, boot, accounts, networking, interface and updates as applicable. Choose sensible defaults for routine settings and group them into one summary. Avoid repetitive questions or generic sales pitches. If the user already chose, respect the choice and explain only material compatibility concerns. Offer alternatives when they meaningfully change the decision. Keep passwords private and request explicit approval for consequential operations.

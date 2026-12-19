@@ -156,6 +156,10 @@ The agent reviews your workload, hardware, recovery path and compatibility befor
 
 LFA can choose the hostname, username, locale, keyboard, timezone, filesystem, encryption recommendation, bootloader, swap and login settings from your hardware and preferences. The agent presents one summary for review and accepts overrides. Passwords are entered privately in a trusted terminal. Disk and security changes still require approval.
 
+## Conversational recommendations
+
+The agent explains choices in plain language throughout the workflow. For example, “For your setup, I’d recommend Btrfs because you want snapshots and rollback.” It bases suggestions on your hardware and goals, selects routine defaults and presents a reviewable summary. You can override recommendations at any point.
+
 ## What can I build?
 
 Start with one of the editable [starter profiles](profiles/), or describe your own system. These are draft choices, not prebuilt distributions, verified compatibility or installation permission.
