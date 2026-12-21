@@ -158,7 +158,7 @@ LFA can choose the hostname, username, locale, keyboard, timezone, filesystem, e
 
 ## Conversational recommendations
 
-The agent explains choices in plain language throughout the workflow. For example, “For your setup, I’d recommend Btrfs because you want snapshots and rollback.” It bases suggestions on your hardware and goals, selects routine defaults and presents a reviewable summary. You can override recommendations at any point.
+The agent explains choices in plain language throughout the workflow. For example, “For your setup, I’d recommend Btrfs because you want snapshots and rollback.” It bases suggestions on your hardware and goals, selects routine defaults and presents a reviewable summary. You can override recommendations at any point. The interview gives each displayed option a short description and explains significant trade-offs. See the [interview option guide](docs/interview-options.md) for init systems, package managers and other choices.
 
 ## What can I build?
 
