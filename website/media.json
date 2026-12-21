@@ -1,0 +1,10 @@
+[
+  {
+    "source": "assets/social-preview.jpg",
+    "destination": "media/visual-0.jpg"
+  },
+  {
+    "source": "assets/fastfetch/preview.png",
+    "destination": "media/visual-1.png"
+  }
+]
