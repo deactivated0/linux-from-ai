@@ -14,6 +14,6 @@ Use official releases or trusted compatible sources; resolve an AI terminal's ar
 
 For unspecified account and locale settings, resolve sensible defaults using [system setup](installation.md). Preserve existing identities where appropriate, stage nonsecret account configuration, and arrange private interactive credential entry. Never store plaintext passwords or expose them to the agent.
 
-Show init choices such as Dinit, systemd, OpenRC, runit and s6, and software management choices such as a compatible package manager, tracked native binaries, source builds or a hybrid. Offer a recommendation and explain maintenance costs. Automatic selection remains available.
+Show relevant init choices such as Dinit, systemd, OpenRC, runit and s6, and software management choices such as a compatible package manager, tracked native binaries, source builds or a hybrid. Give each displayed option a short description using the [interview option guide](../docs/interview-options.md). Name a compatible package manager and its repository constraints when relevant. Mention the systemd privacy note when presenting systemd, and expand it on request. Offer a recommendation with a reason and explain maintenance costs. Automatic selection remains available.
 
 Resolve login authentication and privilege escalation independently using [the account menu](installation.md#account-and-privilege-menu). Install and configure only the selected supported privilege tool. Validate policy syntax and keep secrets out of manifests and agent context.

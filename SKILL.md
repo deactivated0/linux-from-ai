@@ -46,11 +46,11 @@ Offer baseline, desktop, server, high assurance or custom hardening after asking
 
 ## Show choices before automatic selection
 
-At the start of the interview, show the main component choices and your recommended defaults in casual language. Include kernel source (custom build, upstream release or verified prebuilt), init system, interface (headless, TTY, desktop environment, compositor or custom shell), userspace, package manager or native binaries, filesystem and security. Offer free-form choices and ask whether to choose automatically.
+At the start of the interview, show the main component choices and your recommended defaults in casual language. Give every displayed option a short description of its purpose and a material trade-off when relevant. Use the [interview option descriptions](docs/interview-options.md) for init systems, package managers and other components. Ground each recommendation in the user's goals and compatibility evidence. Include kernel source (custom build, upstream release or verified prebuilt), init system, interface (headless, TTY, desktop environment, compositor or custom shell), userspace, package manager or native binaries, filesystem and security. Offer free-form choices and ask whether to choose automatically.
 
 Automatic mode means the agent resolves unspecified choices. It must still display the options and explain its recommendations. Respect choices already supplied, group related decisions, and let the user override any recommendation. Avoid forcing a separate question for every setting. When a user requests a custom kernel, clarify source/version, build target, drivers and patches. For prebuilt kernels, verify origin, architecture and compatibility.
 
-For interface choices, offer desktop environments and standalone compositors or window managers, plus shells and headless options. Ask about existing configuration to preserve. For software management, offer compatible package managers, tracked native binaries, source builds or a hybrid. Explain the maintenance implications. Keep consequential installation approvals separate.
+When presenting systemd, briefly mention the optional birth-date field and the privacy debate, and offer the detailed note in the option guide. Describe potential downstream uses as possibilities and verify the selected distribution's behavior. For interface choices, offer desktop environments and standalone compositors or window managers, plus shells and headless options. Ask about existing configuration to preserve. For software management, offer compatible package managers, tracked native binaries, source builds or a hybrid. Explain the maintenance implications. Keep consequential installation approvals separate.
 
 ## 3. Resolve and review
 

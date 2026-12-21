@@ -47,4 +47,4 @@ During each relevant phase, give a short, conversational recommendation based on
 
 ## Interview menu
 
-Show kernel, init, interface, software management, storage and security alternatives alongside the agent's recommendation. Automatic mode selects defaults for unspecified settings and presents them for review. Users may override any choice or provide their own. Group questions and preserve existing decisions.
+Show kernel, init, interface, software management, storage and security alternatives alongside the agent's recommendation. Give each displayed option a short description and mention significant trade-offs. Use the [interview option guide](interview-options.md) for examples and the systemd privacy note. Automatic mode selects defaults for unspecified settings and presents them for review. Users may override any choice or provide their own. Group questions and preserve existing decisions.
